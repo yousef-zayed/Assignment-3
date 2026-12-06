@@ -1,10 +1,10 @@
 #include "BoardGame_Framework.h"
 #include "inf-XO.h"
 
-XOBoard::XOBoard()
+infXO::infXO()
     : bgf::Board<char>(3, 3, ' ') {}
 
-std::vector<bgf::Move<char>> XOBoard::get_valid_moves(char symbol) const
+std::vector<bgf::Move<char>> infXO::get_valid_moves(char symbol) const
 {
     std::vector<bgf::Move<char>> moves;
 
@@ -24,7 +24,7 @@ std::vector<bgf::Move<char>> XOBoard::get_valid_moves(char symbol) const
     return moves;
 }
 
-bool XOBoard::update_board(const bgf::Move<char> &move)
+bool infXO::update_board(const bgf::Move<char> &move)
 {
     int x = move.get_x();
     int y = move.get_y();
@@ -47,7 +47,7 @@ bool XOBoard::update_board(const bgf::Move<char> &move)
         return true;
     }
 }
-bool XOBoard::is_win(const bgf::Player<char> &player) const
+bool infXO::is_win(const bgf::Player<char> &player) const
 {
     char symbol = player.get_symbol();
     for (int i = 0; i < 3; i++)
@@ -75,7 +75,7 @@ bool XOBoard::is_win(const bgf::Player<char> &player) const
     }
     return false;
 }
-bool XOBoard::is_draw(const bgf::Player<char> &player) const
+bool infXO::is_draw(const bgf::Player<char> &player) const
 {
     return false;
 }

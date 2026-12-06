@@ -6,13 +6,13 @@
 #include <utility>
 #include <vector>
 
-class XOBoard : public bgf::Board<char>
+class infXO : public bgf::Board<char>
 {
 private:
     std::queue<std::pair<int, int>> moveHistory;
 
 public:
-    XOBoard();
+    infXO();
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const;
 
