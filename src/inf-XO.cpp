@@ -4,10 +4,10 @@
 #include <memory>
 #include <string>
 
-infXO::infXO()
+InfXOBoard::InfXOBoard()
     : bgf::Board<char>(3, 3, ' ') {}
 
-std::vector<bgf::Move<char>> infXO::get_valid_moves(char symbol) const
+std::vector<bgf::Move<char>> InfXOBoard::get_valid_moves(char symbol) const
 {
     std::vector<bgf::Move<char>> moves;
 
@@ -27,7 +27,7 @@ std::vector<bgf::Move<char>> infXO::get_valid_moves(char symbol) const
     return moves;
 }
 
-bool infXO::update_board(const bgf::Move<char> &move)
+bool InfXOBoard::update_board(const bgf::Move<char> &move)
 {
     int x = move.get_x();
     int y = move.get_y();
@@ -47,21 +47,11 @@ bool infXO::update_board(const bgf::Move<char> &move)
             board[oldestMove.first][oldestMove.second] = ' ';
             moveHistory.pop();
         }
-        std::cout << "\nMove history:\n";
-
-        std::queue<std::pair<int, int>> temp = moveHistory;
-
-        while (!temp.empty())
-        {
-            std::cout << "(" << temp.front().first
-                      << ", " << temp.front().second << ")\n";
-
-            temp.pop();
-        }
+        
         return true;
     }
 }
-bool infXO::is_win(const bgf::Player<char> &player) const
+bool InfXOBoard::is_win(const bgf::Player<char> &player) const
 {
     char symbol = player.get_symbol();
     for (int i = 0; i < 3; i++)
@@ -89,7 +79,7 @@ bool infXO::is_win(const bgf::Player<char> &player) const
     }
     return false;
 }
-bool infXO::is_draw(const bgf::Player<char> &player) const
+bool InfXOBoard::is_draw(const bgf::Player<char> &player) const
 {
     return false;
 }

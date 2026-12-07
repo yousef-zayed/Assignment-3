@@ -9,13 +9,13 @@
 #include <memory>
 #include <optional>
 
-class infXO : public bgf::Board<char>
+class InfXOBoard : public bgf::Board<char>
 {
 private:
     std::queue<std::pair<int, int>> moveHistory;
 
 public:
-    infXO();
+    InfXOBoard();
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 

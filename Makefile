@@ -1,9 +1,11 @@
 CXX = g++
-CXXFLAGS = -Wall -Wextra -std=c++17 -Iinclude -Wno-missing-field-initializers
+CXXFLAGS = -Wall -Wextra -std=c++17 -Iinclude -Wno-missing-field-initializers -Wno-unused-parameter
 
 TARGET = board_games
 
-SRC = src/*
+SRC = src/main.cpp\
+	src/inf-XO.cpp\
+	src/numerical_tic_tac_toe.cpp\
 
 $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)

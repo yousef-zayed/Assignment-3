@@ -1,0 +1,49 @@
+#include "BoardGame_Framework.h"
+#include "inf-XO.h"
+#include "numerical_tic_tac_toe.h"
+#include <iostream>
+
+template <class T, class S, class C>
+void play_game() {
+    auto ui = std::make_shared<T>();
+    auto board = std::make_shared<S>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<C> game(board, players, ui);
+    game.run();
+}
+
+int main() {
+    while (true) {
+        std::cout << "\n==============================\n"
+            << "   Available Board Games\n"
+            << "==============================\n"
+            << "[1] Numerical X-O (3x3)\n"
+            << "[2] Infinite X-O (3x3)\n"
+            << "[3] Exit\n\n"
+            << "Choose a game: ";
+
+        int choice;
+        if (!(std::cin >> choice)) {
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            continue;
+        }
+
+        if (choice == 3) break;
+
+        switch (choice) {
+        case 1:
+            play_game<NumericalConsoleUI, NumericalBoard, int>();
+            break;
+        case 2:
+            play_game<InfXOUI, InfXOBoard, char>();
+            break;
+        default:
+            std::cout << "Invalid choice. Try again.\n";
+            break;
+        }
+    }
+    
+    return 0;
+}
