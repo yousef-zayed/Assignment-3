@@ -6,6 +6,7 @@ TARGET = board_games
 SRC = src/main.cpp\
 	src/inf-XO.cpp\
 	src/numerical_tic_tac_toe.cpp\
+	src/XO5.cpp\
 
 $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
