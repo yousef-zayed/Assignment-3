@@ -108,7 +108,7 @@ std::vector<bgf::Move<char>> XO5Board::get_valid_moves(char symbol) const {
 // ==================== XO5ConsoleUI ====================
 
 XO5ConsoleUI::XO5ConsoleUI()
-    : bgf::ConsoleUI<char>(5) {
+    : bgf::ConsoleUI<char>(3) {
 }
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> XO5ConsoleUI::setup_players() {

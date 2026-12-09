@@ -7,6 +7,7 @@ SRC = src/main.cpp\
 	src/inf-XO.cpp\
 	src/numerical_tic_tac_toe.cpp\
 	src/XO5.cpp\
+	src/word_tic_tac_toe.cpp\
 
 $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)

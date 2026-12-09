@@ -2,6 +2,7 @@
 #include "inf-XO.h"
 #include "numerical_tic_tac_toe.h"
 #include "XO5.h"
+#include "word_tic_tac_toe.h"
 #include <iostream>
 
 template <class T, class S, class C>
@@ -22,7 +23,8 @@ int main() {
             << "[1] Numerical X-O (3x3)\n"
             << "[2] Infinite X-O (3x3)\n"
             << "[3] 5x5 X-O\n"
-            << "[4] Exit\n\n"
+            << "[4] Word Tic-Tac-Toe\n"
+            << "[5] Exit\n\n"
             << "Choose a game: ";
 
         int choice;
@@ -32,7 +34,7 @@ int main() {
             continue;
         }
 
-        if (choice == 4) break;
+        if (choice == 5) break;
 
         switch (choice) {
         case 1:
@@ -43,6 +45,9 @@ int main() {
             break;
         case 3:
             play_game<XO5ConsoleUI, XO5Board, char>();
+            break;
+        case 4:
+            play_game<WordConsoleUI, WordBoard, char>();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
