@@ -58,7 +58,7 @@ int XO5Board::calculate_symbol_score(char s) const
             if (board[i][j] == s && board[i + 1][j + 1] == s && board[i + 2][j + 2] == s)
                 score++;
 
-            if ((board[i][columns - j - 1] == s && board[i + 1][columns - j - 2] == s && board[i + 2][columns - j -3] == s))
+            if (board[i][columns - j - 1] == s && board[i + 1][columns - j - 2] == s && board[i + 2][columns - j -3] == s)
                 score++;
         }
     }
