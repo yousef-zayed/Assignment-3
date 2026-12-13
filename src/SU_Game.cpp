@@ -39,23 +39,41 @@ bool SU_Board::undo_move(const bgf::Move<char>& move) {
 bool SU_Board::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
+    if (n_moves != 9)
+        return false;
+
+    int cnt_S = 0 ;
+    
+
     for (int i=0 ; i<3 ; i++){
         if (board[i][0] == 'S' && board[i][1] == 'U' && board[i][2] == 'S'){
-            return true ;
+           
+            cnt_S++;
+         
         }
     }
     for (int i=0 ; i<3 ; i++){
         if (board[0][i] == 'S' && board[1][i] == 'U' && board[2][i] == 'S'){
-            return true ;
+        
+                cnt_S++;
+          
         }
     }
 
-    if ((board[0][0] == 'S' && board[1][1] == 'U' && board[2][2] == 'S') || 
-        (board[0][2] == 'S' && board[1][1] == 'U' && board[2][0] == 'S')){
-        return true ;
+    if ((board[0][0] == 'S' && board[1][1] == 'U' && board[2][2] == 'S')) {
+                
+            cnt_S++;
+
+    }
+    if ((board[0][2] == 'S' && board[1][1] == 'U' && board[2][0] == 'S')){
+          
+            cnt_S++;
+         
     }
 
-    return false ;
+  
+
+    return player.get_symbol() == 'S' && cnt_S > 0;
 }
 
 bool SU_Board::is_draw(const bgf::Player<char>& player) const {
@@ -188,3 +206,12 @@ std::optional<bgf::Move<char>> SU_ConsoleUI::get_human_move(const bgf::Player<ch
 }
 
 
+
+
+int main() {
+    auto ui = std::make_shared<SU_ConsoleUI>();
+    auto board = std::make_shared<SU_Board>();
+    auto players = ui->setup_players();
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}

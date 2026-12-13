@@ -195,3 +195,4 @@ std::optional<bgf::Move<char>> Four_row_ConsoleUI::get_human_move(const bgf::Pla
 
 
 
+
