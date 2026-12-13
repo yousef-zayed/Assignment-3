@@ -8,6 +8,7 @@
 #include "memory_xo.h"
 #include "misere.h"
 #include "diamondXO.h"
+#include "XO4.h"
 #include <iostream>
 
 template <class T, class S, class C>
@@ -37,6 +38,7 @@ int main()
                   << "[7] Memory Tic-Tac-Tow\n"
                   << "[8] Misere Tic-Tac-Tow\n"
                   << "[9] Diamond Tic-Tac-Tow\n"
+                  << "[10] 4x4 XO \n"
                   << "[0] Exit\n\n"
                   << "Choose a game: ";
 
@@ -79,6 +81,9 @@ int main()
             break;
         case 9:
             play_game<diamondUI, diamondXO, char>();
+            break;
+        case 10:
+            play_game<XO4ConsoleUI, XO4Board, char>();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";

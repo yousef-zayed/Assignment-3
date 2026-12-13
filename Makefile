@@ -13,6 +13,7 @@ SRC = src/main.cpp\
 	src/memory_xo.cpp\
 	src/misere.cpp\
 	src/diamondXO.cpp\
+	src/XO4.cpp\
 
 $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
