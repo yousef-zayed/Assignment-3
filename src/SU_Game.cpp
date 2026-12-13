@@ -39,15 +39,23 @@ bool SU_Board::undo_move(const bgf::Move<char>& move) {
 bool SU_Board::is_win(const bgf::Player<char>& player) const {
     char s = player.get_symbol();
 
-    for (int i = 0; i < 3; ++i) {
-        if ((board[i][0] == s && board[i][1] == s && board[i][2] == s) ||
-            (board[0][i] == s && board[1][i] == s && board[2][i] == s)) {
-            return true;
+    for (int i=0 ; i<3 ; i++){
+        if (board[i][0] == 'S' && board[i][1] == 'U' && board[i][2] == 'S'){
+            return true ;
+        }
+    }
+    for (int i=0 ; i<3 ; i++){
+        if (board[0][i] == 'S' && board[1][i] == 'U' && board[2][i] == 'S'){
+            return true ;
         }
     }
 
-    return (board[0][0] == s && board[1][1] == s && board[2][2] == s) ||
-        (board[0][2] == s && board[1][1] == s && board[2][0] == s);
+    if ((board[0][0] == 'S' && board[1][1] == 'U' && board[2][2] == 'S') || 
+        (board[0][2] == 'S' && board[1][1] == 'U' && board[2][0] == 'S')){
+        return true ;
+    }
+
+    return false ;
 }
 
 bool SU_Board::is_draw(const bgf::Player<char>& player) const {
@@ -178,4 +186,5 @@ std::optional<bgf::Move<char>> SU_ConsoleUI::get_human_move(const bgf::Player<ch
 
     return bgf::Move<char>(x, y, player.get_symbol());
 }
+
 
