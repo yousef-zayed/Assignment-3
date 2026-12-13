@@ -11,6 +11,8 @@ SRC = src/main.cpp\
 	src/word_tic_tac_toe.cpp\
 	src/obstacle_xo.cpp\
 	src/memory_xo.cpp\
+	src/misere.cpp\
+	src/diamondXO.cpp\
 
 $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)

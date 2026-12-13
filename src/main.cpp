@@ -6,10 +6,13 @@
 #include "word_tic_tac_toe.h"
 #include "obstacle_xo.h"
 #include "memory_xo.h"
+#include "misere.h"
+#include "diamondXO.h"
 #include <iostream>
 
 template <class T, class S, class C>
-void play_game() {
+void play_game()
+{
     auto ui = std::make_shared<T>();
     auto board = std::make_shared<S>();
     auto players = ui->setup_players();
@@ -18,31 +21,38 @@ void play_game() {
     game.run();
 }
 
-int main() {
-    while (true) {
+int main()
+{
+    while (true)
+    {
         std::cout << "\n==============================\n"
-            << "   Available Board Games\n"
-            << "==============================\n"
-            << "[1] Classic X-O (3x3)\n"
-            << "[2] Numerical X-O (3x3)\n"
-            << "[3] Infinite X-O (3x3)\n"
-            << "[4] 5x5 X-O\n"
-            << "[5] Word Tic-Tac-Toe\n"
-            << "[6] Obstacles Tic-Tac-Toe\n"
-            << "[7] Memory Tic-Tac-Tow\n"
-            << "[0] Exit\n\n"
-            << "Choose a game: ";
+                  << "   Available Board Games\n"
+                  << "==============================\n"
+                  << "[1] Classic X-O (3x3)\n"
+                  << "[2] Numerical X-O (3x3)\n"
+                  << "[3] Infinite X-O (3x3)\n"
+                  << "[4] 5x5 X-O\n"
+                  << "[5] Word Tic-Tac-Toe\n"
+                  << "[6] Obstacles Tic-Tac-Toe\n"
+                  << "[7] Memory Tic-Tac-Tow\n"
+                  << "[8] Misere Tic-Tac-Tow\n"
+                  << "[9] Diamond Tic-Tac-Tow\n"
+                  << "[0] Exit\n\n"
+                  << "Choose a game: ";
 
         int choice;
-        if (!(std::cin >> choice)) {
+        if (!(std::cin >> choice))
+        {
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             continue;
         }
 
-        if (choice == 0) break;
+        if (choice == 0)
+            break;
 
-        switch (choice) {
+        switch (choice)
+        {
         case 1:
             play_game<XOConsoleUI, XOBoard, char>();
             break;
@@ -64,11 +74,17 @@ int main() {
         case 7:
             play_game<MemoryXOConsoleUI, MemoryXOBoard, char>();
             break;
+        case 8:
+            play_game<misereUI, misereXO, char>();
+            break;
+        case 9:
+            play_game<diamondUI, diamondXO, char>();
+            break;
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
         }
     }
-    
+
     return 0;
 }
