@@ -208,10 +208,3 @@ std::optional<bgf::Move<char>> SU_ConsoleUI::get_human_move(const bgf::Player<ch
 
 
 
-int main() {
-    auto ui = std::make_shared<SU_ConsoleUI>();
-    auto board = std::make_shared<SU_Board>();
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
