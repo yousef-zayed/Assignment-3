@@ -105,6 +105,87 @@ std::vector<bgf::Move<char>> XO5Board::get_valid_moves(char symbol) const {
     return moves;
 }
 
+
+// ==================== XO5Minimax ======================
+
+char XO5Minimax::get_opponent_symbol() const
+{
+    return (this->symbol == 'X') ? 'O' : 'X';
+}
+
+XO5Minimax::XO5Minimax(std::string name, char symbol)
+    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
+}
+
+int XO5Minimax::minimax(XO5Board& board, int depth, bool is_maximizing, int alpha, int beta, bgf::Player<char> &self_probe, bgf::Player<char> &opponent_probe) const 
+{
+    if (board.is_win(self_probe)) return 1000;
+    if (board.is_win(opponent_probe)) return  -1000;
+    if (board.is_draw(self_probe)) return 0; 
+    if (!depth)
+    {
+        return (board.calculate_symbol_score(self_probe.get_symbol()) - board.calculate_symbol_score(opponent_probe.get_symbol()));
+    }
+
+    if (is_maximizing) {
+        int best_score = std::numeric_limits<int>::min();
+        for (const auto& move : board.get_valid_moves(this->symbol)) {
+            board.update_board(move);
+            best_score = std::max(best_score, minimax(board, depth - 1, false, alpha, beta, self_probe, opponent_probe));
+            board.undo_move(move);
+
+            alpha = std::max(best_score, alpha);
+            if (alpha >= beta) break;
+        }
+        return best_score;
+    }
+    else {
+        int best_score = std::numeric_limits<int>::max();
+        for (const auto& move : board.get_valid_moves(opponent_probe.get_symbol())) {
+            board.update_board(move);
+            best_score = std::min(best_score, minimax(board, depth - 1, true, alpha, beta, self_probe, opponent_probe));
+            board.undo_move(move);
+
+            beta = std::min(best_score, beta);
+            if (beta <= alpha) break;
+        }
+        return best_score;
+    }
+}
+ 
+std::optional<bgf::Move<char>> XO5Minimax::choose_move() {
+    const bgf::Board<char>* board = this->get_board_ptr();
+    if (!board) return std::nullopt;
+
+    std::unique_ptr<bgf::Board<char>> sim_board = board->clone();
+    if (!sim_board) return std::nullopt;
+
+    std::vector<bgf::Move<char>> candidates = sim_board->get_valid_moves(this->symbol);
+    if (candidates.empty()) return std::nullopt;
+
+    int alpha = std::numeric_limits<int>::min();
+    int beta = std::numeric_limits<int>::max();
+    std::optional<bgf::Move<char>> best_move = std::nullopt;
+
+    XO5Board &br = dynamic_cast<XO5Board&>(*sim_board);
+    bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
+    bgf::Player<char> opponent_probe("opp", get_opponent_symbol(), bgf::PlayerType::HUMAN);
+
+    for (const auto& move : candidates) {
+        sim_board->update_board(move);
+        int score = minimax(br, 5, false, alpha, beta, self_probe, opponent_probe);
+        sim_board->undo_move(move);
+
+        if (score > alpha) {
+            alpha = score;
+            best_move = move;
+        }
+    }
+
+    return best_move;
+}
+
+
 // ==================== XO5ConsoleUI ====================
 
 XO5ConsoleUI::XO5ConsoleUI()
@@ -119,6 +200,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> XO5ConsoleUI::setup_players() 
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:
+            return std::make_shared<XO5Minimax>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);

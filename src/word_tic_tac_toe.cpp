@@ -70,6 +70,8 @@ bool WordBoard::find_word(const std::string& word) const
 // it also checks for both ends of row/column/diagonal meaning in a row as "T A B" it checks "TAB" abd "BAT".
 bool WordBoard::is_win(const bgf::Player<char>& player) const 
 {
+    if (n_moves < 3) return false;
+
     for (int i = 0; i < 3; ++i) 
     {
         std::string row, col, rev_row, rev_col;
@@ -134,6 +136,78 @@ std::vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
+
+// =================== WordMiniMax =======================
+
+WordMinimax::WordMinimax(std::string name, char symbol)
+    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
+}
+
+int WordMinimax::minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing, int alpha, int beta) const 
+{
+    bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
+
+    if (sim_board.is_win(self_probe))
+    {
+        if (is_maximizing) return -1;
+        else return 1;
+    }
+    if (sim_board.is_draw(self_probe) || depth == 0) return 0;
+
+    if (is_maximizing) {
+        int best_score = std::numeric_limits<int>::min();
+        for (const auto& move : sim_board.get_valid_moves(this->symbol)) {
+            sim_board.update_board(move);
+            best_score = std::max(best_score, minimax(sim_board, depth - 1, false, alpha, beta));
+            sim_board.undo_move(move);
+
+            alpha = std::max(best_score, alpha);
+            if (alpha >= beta) break;
+        }
+        return best_score;
+    }
+    else {
+        int best_score = std::numeric_limits<int>::max();
+        for (const auto& move : sim_board.get_valid_moves(this->symbol)) {
+            sim_board.update_board(move);
+            best_score = std::min(best_score, minimax(sim_board, depth - 1, true, alpha, beta));
+            sim_board.undo_move(move);
+
+            beta = std::min(best_score, beta);
+            if (beta <= alpha) break;
+        }
+        return best_score;
+    }
+}
+ 
+std::optional<bgf::Move<char>> WordMinimax::choose_move() {
+    const bgf::Board<char>* board = this->get_board_ptr();
+    if (!board) return std::nullopt;
+
+    std::unique_ptr<bgf::Board<char>> sim_board = board->clone();
+    if (!sim_board) return std::nullopt;
+
+    std::vector<bgf::Move<char>> candidates = sim_board->get_valid_moves(this->symbol);
+    if (candidates.empty()) return std::nullopt;
+
+    int alpha = std::numeric_limits<int>::min();
+    int beta = std::numeric_limits<int>::max();
+    std::optional<bgf::Move<char>> best_move = std::nullopt;
+
+    for (const auto& move : candidates) {
+        sim_board->update_board(move);
+        int score = minimax(*sim_board, 1, false, alpha, beta);
+        sim_board->undo_move(move);
+
+        if (score > alpha) {
+            alpha = score;
+            best_move = move;
+        }
+    }
+
+    return best_move;
+}
+
 // ==================== WordConsoleUI ====================
 
 WordConsoleUI::WordConsoleUI()
@@ -148,6 +222,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> WordConsoleUI::setup_players()
         switch (type) {
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:
+            return std::make_shared<WordMinimax>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
