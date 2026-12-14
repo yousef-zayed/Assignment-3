@@ -10,9 +10,10 @@
 
 class diamondXO : public bgf::Board<char>
 {
-
 public:
     diamondXO();
+
+    static bool is_playable(int r, int c);
 
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
 
