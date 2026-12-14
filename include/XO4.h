@@ -32,7 +32,8 @@ class XO4MinimaxPlayer : public bgf::Player<char> {
     int negamax(bgf::Board<char>& sim_board, int depth, int alpha, int beta) const; 
     public:
     XO4MinimaxPlayer(std::string name, char symbol);
-    std::optional<bgf::Move<char>> choose_move();
+    
+    std::optional<bgf::Move<char>> choose_move() override;
 };
 
 class XO4ConsoleUI : public bgf::ConsoleUI<char> {
