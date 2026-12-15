@@ -104,23 +104,20 @@ void MainWindow::buildBoard()
 
     for (int r = 0; r < R; ++r) {
         for (int c = 0; c < C; ++c) {
+            if (!session->isCellValid(r, c)) continue;   // no button outside the diamond
+
             auto *b = new QPushButton;
             b->setMinimumSize(diamond ? 60 : 80, diamond ? 60 : 80);
             b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
             connect(b, &QPushButton::clicked, this, [this, r, c]() { onCellClicked(r, c); });
 
-            // Diamond: cell (r,c) sits on diagonal row r+c, shifted horizontally by c-r.
-            int gridRow = diamond ? r + c : r;
-            int gridCol = diamond ? c - r + (R - 1) : c;
-            grid->addWidget(b, gridRow, gridCol);
+            grid->addWidget(b, r, c);
             buttons[r][c] = b;
         }
     }
 
-    const int gridRows = diamond ? 2 * R - 1 : R;
-    const int gridCols = diamond ? 2 * C - 1 : C;
-    for (int i = 0; i < gridRows; ++i) grid->setRowStretch(i, 1);
-    for (int i = 0; i < gridCols; ++i) grid->setColumnStretch(i, 1);
+    for (int i = 0; i < R; ++i) grid->setRowStretch(i, 1);
+    for (int i = 0; i < C; ++i) grid->setColumnStretch(i, 1);
 }
 
 void MainWindow::refreshBoard()
@@ -131,6 +128,7 @@ void MainWindow::refreshBoard()
     for (int r = 0; r < session->rows(); ++r) {
         for (int c = 0; c < session->cols(); ++c) {
             QPushButton *b = buttons[r][c];
+            if (!b) continue;                            // cell outside the shape
             b->setText(session->cellText(r, c));
             b->setEnabled(allowClicks && session->isCellClickable(r, c));
         }
