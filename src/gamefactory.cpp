@@ -73,6 +73,12 @@ const AIMaker<char> xo4AI = [](const std::string& n, char s) -> PlayerPtr<char> 
 const AIMaker<char> susAI = [](const std::string& n, char s) -> PlayerPtr<char> {
     return std::make_shared<SU_MinimaxPlayer>(n, s);
 };
+const AIMaker<char> wordAI = [](const std::string& n, char s) -> PlayerPtr<char> {
+    return std::make_shared<WordMinimax>(n, s);
+};
+const AIMaker<char> xo5AI = [](const std::string& n, char s) -> PlayerPtr<char> {
+    return std::make_shared<XO5Minimax>(n, s);
+};
 
 } // namespace
 
@@ -160,7 +166,7 @@ std::unique_ptr<GameSession> createGame(int game, int mode) {
             return pick.at(0).toLatin1();
         };
         return build<char>(std::make_shared<WordBoard>(), mode,
-                           "Player 1", 'a', "Player 2", 'b', nullptr, o);
+                   "Player 1", 'a', "Player 2", 'b', wordAI, o);
     }
     case 9: // XO 4x4
         return build<char>(std::make_shared<XO4Board>(), mode,
@@ -168,7 +174,7 @@ std::unique_ptr<GameSession> createGame(int game, int mode) {
 
     case 10: // XO 5x5
         return build<char>(std::make_shared<XO5Board>(), mode,
-                           "Player X", 'X', "Player O", 'O', nullptr, charOptions());
+                   "Player X", 'X', "Player O", 'O', xo5AI, charOptions());
     }
     return nullptr;
 }
