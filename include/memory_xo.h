@@ -25,6 +25,18 @@ public:
 };
 
 
+class MemoryMinimax : public bgf::Player<char> {
+private:
+    char opponent_symbol() const;
+    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+
+public:
+    MemoryMinimax(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
+};
+
+
 class MemoryXOConsoleUI : public bgf::ConsoleUI<char> {
 public:
     MemoryXOConsoleUI();
