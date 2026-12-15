@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1029</width>
+    <height>711</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QHBoxLayout" name="horizontalLayout">
+    <item>
+     <widget class="QStackedWidget" name="stackedWidget">
+      <widget class="QWidget" name="menuPage">
+       <widget class="QLabel" name="titleLabel">
+        <property name="geometry">
+         <rect>
+          <x>310</x>
+          <y>20</y>
+          <width>381</width>
+          <height>101</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>24</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Board Games</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+       <widget class="QComboBox" name="gameCombo">
+        <property name="geometry">
+         <rect>
+          <x>270</x>
+          <y>260</y>
+          <width>461</width>
+          <height>81</height>
+         </rect>
+        </property>
+        <item>
+         <property name="text">
+          <string>Infinity XO</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Memory XO</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Misère</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Four-in-a-Row</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Numerical Tic-Tac-Toe</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Obstacles XO</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>SUS</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Word Tic-Tac-Toe</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>XO (3x3)</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>XO 4x4</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>XO 5x5</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Diamond XO
+</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QComboBox" name="modeCombo">
+        <property name="geometry">
+         <rect>
+          <x>270</x>
+          <y>350</y>
+          <width>461</width>
+          <height>71</height>
+         </rect>
+        </property>
+        <item>
+         <property name="text">
+          <string>Human vs Human</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Human vs Random</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>Human vs AI</string>
+         </property>
+        </item>
+       </widget>
+       <widget class="QPushButton" name="startButton">
+        <property name="geometry">
+         <rect>
+          <x>330</x>
+          <y>480</y>
+          <width>341</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Start Game</string>
+        </property>
+       </widget>
+      </widget>
+      <widget class="QWidget" name="page_3"/>
+      <widget class="QWidget" name="gamePage">
+       <widget class="QLabel" name="statusLabel">
+        <property name="geometry">
+         <rect>
+          <x>70</x>
+          <y>10</y>
+          <width>881</width>
+          <height>51</height>
+         </rect>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>16</pointsize>
+          <bold>true</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string>Player x's turn</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+       <widget class="QWidget" name="boardContainer" native="true">
+        <property name="geometry">
+         <rect>
+          <x>10</x>
+          <y>70</y>
+          <width>981</width>
+          <height>491</height>
+         </rect>
+        </property>
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="restartButton">
+        <property name="geometry">
+         <rect>
+          <x>230</x>
+          <y>570</y>
+          <width>141</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Restart</string>
+        </property>
+       </widget>
+       <widget class="QPushButton" name="backButton">
+        <property name="geometry">
+         <rect>
+          <x>680</x>
+          <y>570</y>
+          <width>141</width>
+          <height>29</height>
+         </rect>
+        </property>
+        <property name="text">
+         <string>Back to menu</string>
+        </property>
+       </widget>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1029</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
