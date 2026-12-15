@@ -9,7 +9,7 @@
 #include "diamondXO.h"
 #include "XO4.h"
 #include "pyramid.h"
-//#include "SU_Game.h"
+#include "SU_Game.h"
 #include "Four-in-a-row.h"
 #include <iostream>
 
@@ -89,9 +89,9 @@ int main()
         case 10:
             play_game<PyramidXOConsoleUI, PyramidXO, char>();
             break;
-        /*case 11:
+        case 11:
             play_game<SU_ConsoleUI, SU_Board, char>();
-            break;*/
+            break;
         case 12:
             play_game<Four_row_ConsoleUI, Four_row_Board, char>();
             break;

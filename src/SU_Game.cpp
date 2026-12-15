@@ -156,14 +156,14 @@ std::optional<bgf::Move<char>> SU_MinimaxPlayer::choose_move() {
 
 // ==================== SU_ConsoleUI ====================
 
-SU_ConsoleUI::SU_ConsoleUI(std::shared_ptr<const SU_Board> board)
-    : bgf::ConsoleUI<char>(3), score_board(std::move(board)) {
+SU_ConsoleUI::SU_ConsoleUI()
+: bgf::ConsoleUI<char>(3) {
 }
 
-void SU_ConsoleUI::display_board_matrix(const std::vector<std::vector<char>>& matrix) const {
+void SU_ConsoleUI::display_board_matrix(
+    const std::vector<std::vector<char>>& matrix) const
+{
     bgf::ConsoleUI<char>::display_board_matrix(matrix);
-    std::cout << "Score  S: " << score_board->get_score('S')
-        << "   U: " << score_board->get_score('U') << "\n";
 }
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> SU_ConsoleUI::setup_players() {
@@ -191,7 +191,7 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> SU_ConsoleUI::setup_players() 
 std::optional<bgf::Move<char>> SU_ConsoleUI::get_human_move(const bgf::Player<char>& player) {
     int x, y;
     std::cout << "\n" << player.get_name() << " (" << player.get_symbol()
-        << "), enter row and column (0 to 5): ";
+        << "), enter row and column (0 to 2): ";
 
     while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
         std::cin.clear();
