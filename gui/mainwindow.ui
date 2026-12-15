@@ -135,6 +135,16 @@
           <string>Human vs AI</string>
          </property>
         </item>
+        <item>
+         <property name="text">
+          <string>Random vs Human</string>
+         </property>
+        </item>
+        <item>
+         <property name="text">
+          <string>AI vs Human</string>
+         </property>
+        </item>
        </widget>
        <widget class="QPushButton" name="startButton">
         <property name="geometry">

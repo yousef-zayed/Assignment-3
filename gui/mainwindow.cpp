@@ -22,7 +22,8 @@ MainWindow::MainWindow(QWidget *parent)
                              "Misère", "Numerical Tic-Tac-Toe", "Obstacles XO", "Pyramid XO", 
                              "SUS", "Word Tic-Tac-Toe", "XO 4x4", "XO 5x5"});
     ui->modeCombo->clear();
-    ui->modeCombo->addItems({"Human vs Human", "Human vs Random", "Human vs AI"});
+    ui->modeCombo->addItems({"Human vs Human", "Human vs Random", "Human vs AI", "Random vs Human", 
+                             "AI vs Human"});
 
     ui->statusLabel->setAlignment(Qt::AlignCenter);
     ui->boardContainer->setStyleSheet(

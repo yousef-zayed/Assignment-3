@@ -37,32 +37,39 @@ namespace
         return o;
     }
 
-    // Player 1 is always human. Player 2 depends on the selected mode.
     template <typename T>
-    std::array<PlayerPtr<T>, 2> makePlayers(int mode, const std::string &n1, T s1,
-                                            const std::string &n2, T s2,
-                                            const AIMaker<T> &ai, QString &note)
-    {
-        PlayerPtr<T> p1 = std::make_shared<bgf::Player<T>>(n1, s1, bgf::PlayerType::HUMAN);
+    std::array<PlayerPtr<T>, 2> makePlayers(int mode, const std::string& n1, T s1,
+                                            const std::string& n2, T s2,
+                                            const AIMaker<T>& ai, QString& note) {
+        PlayerPtr<T> p1;
         PlayerPtr<T> p2;
-        if (mode == 0)
-        {
+        if (mode == 0) {
+            p1 = std::make_shared<bgf::Player<T>>(n1, s1, bgf::PlayerType::HUMAN);
             p2 = std::make_shared<bgf::Player<T>>(n2, s2, bgf::PlayerType::HUMAN);
-        }
-        else if (mode == 1)
-        {
+        } else if (mode == 1) {
+            p1 = std::make_shared<bgf::Player<T>>(n1, s1, bgf::PlayerType::HUMAN);
             p2 = std::make_shared<bgf::RandomPlayer<T>>("Computer", s2);
+        } else if (mode == 2) {
+            p1 = std::make_shared<bgf::Player<T>>(n1, s1, bgf::PlayerType::HUMAN);
+            if (ai) {
+                p2 = ai("Computer (AI)", s2);
+            } else {
+                p2 = std::make_shared<bgf::RandomPlayer<T>>("Computer", s2);
+                note = QStringLiteral("This game has no AI player, so the computer plays randomly.");
+            }
+        } else if (mode == 3) {
+            p1 = std::make_shared<bgf::RandomPlayer<T>>("Computer", s1);
+            p2 = std::make_shared<bgf::Player<T>>(n2, s2, bgf::PlayerType::HUMAN);
+        } else if (mode == 4) {
+            p2 = std::make_shared<bgf::Player<T>>(n2, s2, bgf::PlayerType::HUMAN);
+            if (ai) {
+                p1 = ai("Computer (AI)", s1);
+            } else {
+                p1 = std::make_shared<bgf::RandomPlayer<T>>("Computer", s1);
+                note = QStringLiteral("This game has no AI player, so the computer plays randomly.");
+            }
         }
-        else if (ai)
-        {
-            p2 = ai("Computer (AI)", s2);
-        }
-        else
-        {
-            p2 = std::make_shared<bgf::RandomPlayer<T>>("Computer", s2);
-            note = QStringLiteral("This game has no AI player, so the computer plays randomly.");
-        }
-        return {p1, p2};
+        return { p1, p2 };
     }
 
     template <typename T>
@@ -78,7 +85,7 @@ namespace
         return std::make_unique<TypedSession<T>>(std::move(board), players, std::move(opts));
     }
 
-    const AIMaker<char> xoAI = [](const std::string &n, char s) -> PlayerPtr<char>
+    const AIMaker<char> memoryAI = [](const std::string &n, char s) -> PlayerPtr<char>
     {
         return std::make_shared<MemoryMinimax>(n, s);
     };
@@ -139,7 +146,7 @@ std::unique_ptr<GameSession> createGame(int game, int mode)
         auto o = charOptions();
         o.hideSymbols = true;
         return build<char>(std::make_shared<MemoryXOBoard>(), mode,
-                           "Player X", 'X', "Player O", 'O', xoAI, o);
+                           "Player X", 'X', "Player O", 'O', memoryAI, o);
     }
 
     case 4: // Misere
