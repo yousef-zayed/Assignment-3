@@ -17,7 +17,7 @@ int SU_Board::count_sus_through(int x, int y) const {
     int count = 0;
     if (is_sus(x, 0, x, 1, x, 2)) ++count;                // row
     if (is_sus(0, y, 1, y, 2, y)) ++count;                // column
-    if (x == y && is_sus(0, 0, 1, 1, 2, 2)) ++count;      // main diagonal
+    if (x == y && is_sus(0, 0, 1, 1, 2, 2)) ++count;      // ma diagonal
     if (x + y == 2 && is_sus(0, 2, 1, 1, 2, 0)) ++count;  // anti-diagonal
     return count;
 }
@@ -196,16 +196,9 @@ std::optional<bgf::Move<char>> SU_ConsoleUI::get_human_move(const bgf::Player<ch
     while (!(std::cin >> x >> y) || x < 0 || x > 2 || y < 0 || y > 2) {
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "Invalid input. Please enter two numbers between 0 and 5: ";
+        std::cout << "Invalid input. Please enter two numbers between 0 and 2: ";
     }
 
     return bgf::Move<char>(x, y, player.get_symbol());
 }
 
-int main() {
-    auto board = std::make_shared<SU_Board>();
-    auto ui = std::make_shared<SU_ConsoleUI>(board);
-    auto players = ui->setup_players();
-    bgf::GameEngine<char> game(board, players, ui);
-    game.run();
-}
