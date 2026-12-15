@@ -8,6 +8,7 @@
 #include "numerical_tic_tac_toe.h"
 #include "obstacle_xo.h"
 #include "SU_Game.h"
+#include "pyramid.h"
 #include "word_tic_tac_toe.h"
 #include "XO4.h"
 #include "XO5.h"
@@ -79,7 +80,9 @@ const AIMaker<char> wordAI = [](const std::string& n, char s) -> PlayerPtr<char>
 const AIMaker<char> xo5AI = [](const std::string& n, char s) -> PlayerPtr<char> {
     return std::make_shared<XO5Minimax>(n, s);
 };
-
+const AIMaker<char> pyramidAI = [](const std::string& n, char s) -> PlayerPtr<char> {
+    return std::make_shared<PyramidXOMinimaxPlayer>(n, s);
+};
 } // namespace
 
 std::unique_ptr<GameSession> createGame(int game, int mode) {
@@ -140,8 +143,13 @@ std::unique_ptr<GameSession> createGame(int game, int mode) {
     case 6: // Obstacles XO
         return build<char>(std::make_shared<ObstacleXOBoard>(), mode,
                            "Player X", 'X', "Player O", 'O', nullptr, charOptions());
+    
+    case 7: { // Pyramid XO
+        return build<char>(std::make_shared<PyramidXO>(), mode,
+                           "Player X", 'X', "Player O", 'O', pyramidAI, charOptions(BoardLayout::Pyramid));
+    }
 
-    case 7: { // SUS (S and U players, minimax AI, live score)
+    case 8: { // SUS (S and U players, minimax AI, live score)
         auto board = std::make_shared<SU_Board>();
         auto o = charOptions();
         o.extraInfo = [board]() {
@@ -151,7 +159,7 @@ std::unique_ptr<GameSession> createGame(int game, int mode) {
         return build<char>(board, mode, "Player S", 'S', "Player U", 'U', susAI, o);
     }
 
-    case 8: { // Word Tic-Tac-Toe (the player picks a letter after clicking a cell)
+    case 9: { // Word Tic-Tac-Toe (the player picks a letter after clicking a cell)
         auto o = charOptions();
         o.symFmt = [](char) { return QString(); };   // players have no fixed symbol
         o.chooseSymbol = [](const bgf::Player<char>& p, QWidget* parent) -> std::optional<char> {
@@ -168,11 +176,11 @@ std::unique_ptr<GameSession> createGame(int game, int mode) {
         return build<char>(std::make_shared<WordBoard>(), mode,
                    "Player 1", 'a', "Player 2", 'b', wordAI, o);
     }
-    case 9: // XO 4x4
+    case 10: // XO 4x4
         return build<char>(std::make_shared<XO4Board>(), mode,
                            "Player X", 'X', "Player O", 'O', xo4AI, charOptions());
 
-    case 10: // XO 5x5
+    case 11: // XO 5x5
         return build<char>(std::make_shared<XO5Board>(), mode,
                    "Player X", 'X', "Player O", 'O', xo5AI, charOptions());
     }

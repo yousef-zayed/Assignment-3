@@ -16,8 +16,8 @@ NAME3:         Full Name
 FILES3:        Machine.h, Machine.cpp
 
 ID4:           20250871
-NAME4:         Full Name
-FILES4:        A2-S05-IDs.cpp
+NAME4:         Adam Elsayed Abdelrahman Osman Badr
+FILES4:        XO4.h, pyramid.h, XO4.cpp, pyramid.cpp
 
 GITHUB:        https://github.com/...
 VIDEO_DESIGN:  https://youtube.com/...

@@ -11,7 +11,7 @@
 #include <optional>
 #include <utility>
 
-enum class BoardLayout { Grid, Diamond, Column };
+enum class BoardLayout { Grid, Diamond, Column, Pyramid };
 
 // What MainWindow sees. It knows nothing about char/int boards.
 class GameSession {

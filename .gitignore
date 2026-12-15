@@ -1,3 +1,9 @@
 *.exe
 *test*
 *board_games*
+*.vscode
+gui/.*
+gui/build
+gui/debug
+gui/release
+gui/Makefile.*

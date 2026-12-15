@@ -19,8 +19,8 @@ MainWindow::MainWindow(QWidget *parent)
     // Filled in code so the index order always matches createGame().
     ui->gameCombo->clear();
     ui->gameCombo->addItems({"Diamond XO", "Four-in-a-Row", "Infinity XO", "Memory XO",
-                             "Misère", "Numerical Tic-Tac-Toe", "Obstacles XO", "SUS",
-                             "Word Tic-Tac-Toe", "XO 4x4", "XO 5x5"});
+                             "Misère", "Numerical Tic-Tac-Toe", "Obstacles XO", "Pyramid XO", 
+                             "SUS", "Word Tic-Tac-Toe", "XO 4x4", "XO 5x5"});
     ui->modeCombo->clear();
     ui->modeCombo->addItems({"Human vs Human", "Human vs Random", "Human vs AI"});
 
@@ -96,6 +96,7 @@ void MainWindow::buildBoard()
     const int R = session->rows();
     const int C = session->cols();
     const bool diamond = session->layout() == BoardLayout::Diamond;
+    const bool pyramid = session->layout() == BoardLayout::Pyramid;
 
     auto *grid = new QGridLayout(ui->boardContainer);
     grid->setSpacing(4);
@@ -109,18 +110,17 @@ void MainWindow::buildBoard()
             b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
             connect(b, &QPushButton::clicked, this, [this, r, c]() { onCellClicked(r, c); });
 
-            // Diamond: cell (r,c) sits on diagonal row r+c, shifted horizontally by c-r.
-            int gridRow = diamond ? r + c : r;
-            int gridCol = diamond ? c - r + (R - 1) : c;
-            grid->addWidget(b, gridRow, gridCol);
-            buttons[r][c] = b;
+            grid->addWidget(b, r, c);
+            buttons[r][c] = b;            
+            if ((pyramid && abs(c-2)>r) || (diamond && (abs(r-3)+abs(c-3))>3)) {
+                b->setVisible(false);
+                b->setEnabled(false);
+            }
         }
     }
 
-    const int gridRows = diamond ? 2 * R - 1 : R;
-    const int gridCols = diamond ? 2 * C - 1 : C;
-    for (int i = 0; i < gridRows; ++i) grid->setRowStretch(i, 1);
-    for (int i = 0; i < gridCols; ++i) grid->setColumnStretch(i, 1);
+    for (int i = 0; i < R; ++i) grid->setRowStretch(i, 1);
+    for (int i = 0; i < C; ++i) grid->setColumnStretch(i, 1);
 }
 
 void MainWindow::refreshBoard()
