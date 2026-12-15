@@ -15,6 +15,7 @@ SRC = src/main.cpp\
 	src/XO4.cpp\
 	src/pyramid.cpp\
 	src/Four-in-a-row.cpp\
+	src/SU_Game.cpp
 
 $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)
