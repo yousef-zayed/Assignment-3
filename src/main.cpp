@@ -9,6 +9,7 @@
 #include "misere.h"
 #include "diamondXO.h"
 #include "XO4.h"
+#include "pyramid.h"
 #include <iostream>
 
 template <class T, class S, class C>
@@ -39,6 +40,7 @@ int main()
                   << "[8] Misere Tic-Tac-Tow\n"
                   << "[9] Diamond Tic-Tac-Tow\n"
                   << "[10] 4x4 XO \n"
+                  << "[11] Pyramid XO \n"
                   << "[0] Exit\n\n"
                   << "Choose a game: ";
 
@@ -84,6 +86,9 @@ int main()
             break;
         case 10:
             play_game<XO4ConsoleUI, XO4Board, char>();
+            break;
+        case 11:
+            play_game<PyramidXOConsoleUI, PyramidXO, char>();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";

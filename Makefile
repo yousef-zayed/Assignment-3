@@ -14,6 +14,7 @@ SRC = src/main.cpp\
 	src/misere.cpp\
 	src/diamondXO.cpp\
 	src/XO4.cpp\
+	src/pyramid.cpp
 
 $(TARGET): $(SRC)
 	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)

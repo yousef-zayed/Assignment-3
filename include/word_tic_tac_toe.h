@@ -29,6 +29,17 @@ public:
 };
 
 
+class WordMinimax : public bgf::Player<char>
+{
+    private:
+        int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing, int alpha, int beta)const;
+    public:
+        WordMinimax(std::string name, char symbol);
+
+        std::optional<bgf::Move<char>> choose_move() override;
+};
+
+
 class WordConsoleUI : public bgf::ConsoleUI<char> {
 public:
     WordConsoleUI();

@@ -10,7 +10,6 @@
 class XO5Board : public bgf::Board<char> {
 private:
     static constexpr char BLANK = ' ';
-    int calculate_symbol_score(char s) const;
 
 public:
     XO5Board();
@@ -21,8 +20,22 @@ public:
     bool is_lose(const bgf::Player<char>& player) const override;
     bool is_draw(const bgf::Player<char>& player) const override;
 
+    int calculate_symbol_score(char s) const;
+
     std::unique_ptr<bgf::Board<char>> clone() const override;
     std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+};
+
+
+class XO5Minimax : public bgf::Player<char>
+{
+    private:
+        int minimax(XO5Board& board, int depth, bool is_maximizing, int alpha, int beta, bgf::Player<char> &self_probe, bgf::Player<char> &opponent_probe) const;
+        char get_opponent_symbol() const;
+    public:
+        XO5Minimax(std::string name, char symbol);
+
+        std::optional<bgf::Move<char>> choose_move() override;
 };
 
 
