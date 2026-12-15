@@ -51,6 +51,25 @@ bool diamondXO::update_board(const bgf::Move<char> &move)
     return true;
 }
 
+std::unique_ptr<bgf::Board<char>> diamondXO::clone() const
+{
+    return std::make_unique<diamondXO>(*this);
+}
+bool diamondXO::undo_move(const bgf::Move<char> &move)
+{
+    int x = move.get_x();
+    int y = move.get_y();
+
+    if (!is_playable(x, y) || board[x][y] == ' ')
+    {
+        return false;
+    }
+
+    board[x][y] = ' ';
+    n_moves--;
+    return true;
+}
+
 bool diamondXO::is_win(const bgf::Player<char> &player) const
 {
     char s = player.get_symbol();
@@ -93,52 +112,142 @@ bool diamondXO::is_draw(const bgf::Player<char> &player) const
 {
     return n_moves == 25 && !is_win(player);
 }
+diamonminmax::diamonminmax(std::string name, char symbol)
+    : bgf::Player<char>(name, symbol, bgf::PlayerType::AI) {}
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2>
-diamondUI::setup_players()
+char diamonminmax::opponent_symbol() const
 {
-    int choice;
+    return symbol == 'X' ? 'O' : 'X';
+}
 
-    std::cout << "\n==============================\n";
-    std::cout << "     DIAMOND TIC-TAC-TOE\n";
-    std::cout << "==============================\n\n";
-    std::cout << "  1. Player vs Player\n";
-    std::cout << "  2. Player vs Computer\n\n";
-    std::cout << "Choose mode (1-2): ";
+std::optional<bgf::Move<char>> diamonminmax::choose_move()
+{
+    auto sim = get_board_ptr()->clone();
+    auto moves = sim->get_valid_moves(symbol);
+    if (moves.empty())
+        return std::nullopt;
 
-    while (!(std::cin >> choice) || choice < 1 || choice > 2)
+    std::sort(moves.begin(), moves.end(),
+              [](const bgf::Move<char> &a, const bgf::Move<char> &b)
+              {
+                  return std::abs(a.get_x() - 3) + std::abs(a.get_y() - 3) <
+                         std::abs(b.get_x() - 3) + std::abs(b.get_y() - 3);
+              });
+
+    int empty = static_cast<int>(moves.size());
+    int depth = (empty <= 11) ? empty : 5;
+
+    int alpha = -100000, beta = 100000, best_score = -100000;
+    bgf::Move<char> best_move = moves[0];
+
+    for (const auto &m : moves)
     {
-        std::cin.clear();
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-        std::cout << "  Invalid choice. Enter 1 or 2: ";
+        sim->update_board(m);
+        int score = minimax(*sim, depth - 1, alpha, beta, false);
+        sim->undo_move(m);
+
+        if (score > best_score)
+        {
+            best_score = score;
+            best_move = m;
+        }
+        alpha = std::max(alpha, score);
     }
+    return best_move;
+}
 
-    std::string name1, name2;
+static int evaluate(const bgf::Board<char> &b, char sym)
+{
+    int dr[4] = {0, 1, 1, 1};
+    int dc[4] = {1, 0, 1, -1};
+    int score = 0;
 
-    std::cout << "\nPlayer 1 name (X): ";
-    std::getline(std::cin >> std::ws, name1);
-
-    auto player1 = std::make_shared<bgf::Player<char>>(
-        name1, 'X', bgf::PlayerType::HUMAN);
-
-    std::shared_ptr<bgf::Player<char>> player2;
-
-    if (choice == 1)
+    for (int d = 0; d < 4; d++)
     {
-        std::cout << "Player 2 name (O): ";
-        std::getline(std::cin >> std::ws, name2);
-
-        player2 = std::make_shared<bgf::Player<char>>(
-            name2, 'O', bgf::PlayerType::HUMAN);
+        int best = 0;
+        for (int r = 0; r < 7; r++)
+            for (int c = 0; c < 7; c++)
+            {
+                int len = 0, rr = r, cc = c;
+                while (b.in_bounds(rr, cc) && b.get_cell(rr, cc) == sym)
+                {
+                    len++;
+                    rr += dr[d];
+                    cc += dc[d];
+                }
+                best = std::max(best, len);
+            }
+        score += best * best;
     }
-    else
+    return score;
+}
+
+int diamonminmax::minimax(bgf::Board<char> &board, int depth, int alpha, int beta,
+                          bool ai_turn) const
+{
+    bgf::Player<char> opp("opp", opponent_symbol(), bgf::PlayerType::HUMAN);
+
+    if (board.is_win(*this))
+        return 1000 + depth;
+    if (board.is_win(opp))
+        return -(1000 + depth);
+    if (depth == 0)
+        return evaluate(board, symbol) - evaluate(board, opponent_symbol());
+
+    char sym = ai_turn ? symbol : opponent_symbol();
+    auto moves = board.get_valid_moves(sym);
+    if (moves.empty())
+        return 0;
+
+    int best = ai_turn ? -100000 : 100000;
+    for (const auto &m : moves)
     {
-        player2 = std::make_shared<bgf::RandomPlayer<char>>(
-            "Computer", 'O');
-    }
+        board.update_board(m);
+        int score = minimax(board, depth - 1, alpha, beta, !ai_turn);
+        board.undo_move(m);
 
-    std::cout << "\nLet the game begin!\n";
-    return {player1, player2};
+        if (ai_turn)
+        {
+            best = std::max(best, score);
+            alpha = std::max(alpha, best);
+        }
+        else
+        {
+            best = std::min(best, score);
+            beta = std::min(beta, best);
+        }
+        if (alpha >= beta)
+            break;
+    }
+    return best;
+}
+diamondUI::diamondUI()
+    : bgf::ConsoleUI<char>(3)
+{
+}
+
+std::array<std::shared_ptr<bgf::Player<char>>, 2> diamondUI::setup_players()
+{
+    auto create_player = [this](const std::string &label, char symbol) -> std::shared_ptr<bgf::Player<char>>
+    {
+        std::string name = prompt_player_name(label);
+        bgf::PlayerType type = prompt_player_type(label);
+
+        switch (type)
+        {
+        case bgf::PlayerType::RANDOM:
+            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:
+            return std::make_shared<diamonminmax>(name, symbol);
+        case bgf::PlayerType::HUMAN:
+        default:
+            return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+        }
+    };
+
+    return {
+        create_player("Player X", 'X'),
+        create_player("Player O", 'O')};
 }
 
 void diamondUI::display_board_matrix(const std::vector<std::vector<char>> &m) const

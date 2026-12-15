@@ -180,56 +180,33 @@ std::optional<bgf::Move<char>> misereMinMax::choose_move()
     return best_move;
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2>
-misereUI::setup_players()
+misereUI::misereUI()
+    : bgf::ConsoleUI<char>(3)
 {
-    int choice;
+}
 
-    std::cout << "\n=== Misere Tic-Tac-Toe ===\n";
-    std::cout << "1. Player vs Player\n";
-    std::cout << "2. Player vs Computer\n";
-    std::cout << "3. Player vs AI\n";
-    std::cout << "Choose mode: ";
-
-    while (!(std::cin >> choice) || choice < 1 || choice > 3)
+std::array<std::shared_ptr<bgf::Player<char>>, 2> misereUI::setup_players()
+{
+    auto create_player = [this](const std::string &label, char symbol) -> std::shared_ptr<bgf::Player<char>>
     {
-        std::cin.clear();
-        std::cin.ignore(
-            std::numeric_limits<std::streamsize>::max(), '\n');
+        std::string name = prompt_player_name(label);
+        bgf::PlayerType type = prompt_player_type(label);
 
-        std::cout << "Invalid choice. Choose 1 or 2: ";
-    }
+        switch (type)
+        {
+        case bgf::PlayerType::RANDOM:
+            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
+        case bgf::PlayerType::AI:
+            return std::make_shared<misereMinMax>(name, symbol);
+        case bgf::PlayerType::HUMAN:
+        default:
+            return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+        }
+    };
 
-    std::string name1, name2;
-
-    std::cout << "Enter Player 1 name: ";
-    std::getline(std::cin >> std::ws, name1);
-
-    auto player1 = std::make_shared<bgf::Player<char>>(
-        name1, 'X', bgf::PlayerType::HUMAN);
-
-    std::shared_ptr<bgf::Player<char>> player2;
-
-    if (choice == 1)
-    {
-        std::cout << "Enter Player 2 name: ";
-        std::getline(std::cin >> std::ws, name2);
-
-        player2 = std::make_shared<bgf::Player<char>>(
-            name2, 'O', bgf::PlayerType::HUMAN);
-    }
-    else if (choice == 2)
-    {
-        player2 = std::make_shared<bgf::RandomPlayer<char>>(
-            "Computer", 'O');
-    }
-    else
-    {
-        player2 = std::make_shared<misereMinMax>(
-            "AI", 'O');
-    }
-
-    return {player1, player2};
+    return {
+        create_player("Player X", 'X'),
+        create_player("Player O", 'O')};
 }
 
 std::optional<bgf::Move<char>>
