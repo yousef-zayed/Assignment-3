@@ -104,24 +104,60 @@ ObstacleXOConsoleUI::ObstacleXOConsoleUI()
     : bgf::ConsoleUI<char>(3) {
 }
 
-std::array<std::shared_ptr<bgf::Player<char>>, 2> ObstacleXOConsoleUI::setup_players() {
-    auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
-        std::string name = prompt_player_name(label);
-        bgf::PlayerType type = prompt_player_type(label);
+std::array<std::shared_ptr<bgf::Player<char>>, 2> ObstacleXOConsoleUI::setup_players() 
+{
+    int choice;
 
-        switch (type) {
-        case bgf::PlayerType::RANDOM:
-            return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
-        case bgf::PlayerType::HUMAN:
-        default:
-            return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
-        }
-        };
+    std::cout << "\n=== Infinity Tic-Tac-Toe ===\n"
+        << "[1] Player vs Player\n" 
+        << "[2] Player vs Computer\n" 
+        << "[3] Computer vs Player\n"
+        << "[4] Computer vs Computer\n\n" 
+        << "Choose mode: ";
 
-    return {
-        create_player("Player X", 'X'),
-        create_player("Player O", 'O')
-    };
+    while (!(std::cin >> choice) || choice < 1 || choice > 4)
+    {
+        std::cin.clear();
+        std::cin.ignore(
+            std::numeric_limits<std::streamsize>::max(), '\n');
+
+        std::cout << "Invalid choice. \nChoose 1, 2, or 3: ";
+    }
+
+    std::string name1, name2;
+
+    if (choice != 4)
+    {
+        std::cout << "Enter Player 1 name: ";
+        std::getline(std::cin >> std::ws, name1);
+    }
+
+    std::shared_ptr<bgf::Player<char>> player1, player2;
+
+    if (choice == 1)
+    {
+        std::cout << "Enter Player 2 name: ";
+        std::getline(std::cin >> std::ws, name2);
+
+        player1 = std::make_shared<bgf::Player<char>>(name1, 'X', bgf::PlayerType::HUMAN);
+        player2 = std::make_shared<bgf::Player<char>>(name2, 'O', bgf::PlayerType::HUMAN);
+    }
+    else if (choice == 2)
+    {
+        player1 = std::make_shared<bgf::Player<char>>(name1, 'X', bgf::PlayerType::HUMAN);
+        player2 = std::make_shared<bgf::RandomPlayer<char>>("Computer", 'O');
+    }
+    else if (choice == 3)
+    {
+        player1 = std::make_shared<bgf::RandomPlayer<char>>("Computer", 'X');
+        player2 = std::make_shared<bgf::Player<char>>(name1, 'O', bgf::PlayerType::HUMAN);
+    }
+    {
+        player1 = std::make_shared<bgf::RandomPlayer<char>>("bot1", 'X');
+        player2 = std::make_shared<bgf::RandomPlayer<char>>("bot2", 'O');
+    }
+
+    return {player1, player2};
 }
 
 std::optional<bgf::Move<char>> ObstacleXOConsoleUI::get_human_move(const bgf::Player<char>& player) {
