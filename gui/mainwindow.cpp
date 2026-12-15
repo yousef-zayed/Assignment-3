@@ -96,7 +96,6 @@ void MainWindow::buildBoard()
     const int R = session->rows();
     const int C = session->cols();
     const bool diamond = session->layout() == BoardLayout::Diamond;
-    const bool pyramid = session->layout() == BoardLayout::Pyramid;
 
     auto *grid = new QGridLayout(ui->boardContainer);
     grid->setSpacing(4);
@@ -105,17 +104,15 @@ void MainWindow::buildBoard()
 
     for (int r = 0; r < R; ++r) {
         for (int c = 0; c < C; ++c) {
+            if (!session->isCellValid(r, c)) continue;   // no button outside the diamond and pyramid
+
             auto *b = new QPushButton;
             b->setMinimumSize(diamond ? 60 : 80, diamond ? 60 : 80);
             b->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
             connect(b, &QPushButton::clicked, this, [this, r, c]() { onCellClicked(r, c); });
 
             grid->addWidget(b, r, c);
-            buttons[r][c] = b;            
-            if ((pyramid && abs(c-2)>r) || (diamond && (abs(r-3)+abs(c-3))>3)) {
-                b->setVisible(false);
-                b->setEnabled(false);
-            }
+            buttons[r][c] = b;
         }
     }
 
@@ -131,6 +128,7 @@ void MainWindow::refreshBoard()
     for (int r = 0; r < session->rows(); ++r) {
         for (int c = 0; c < session->cols(); ++c) {
             QPushButton *b = buttons[r][c];
+            if (!b) continue;                            // cell outside the shape
             b->setText(session->cellText(r, c));
             b->setEnabled(allowClicks && session->isCellClickable(r, c));
         }

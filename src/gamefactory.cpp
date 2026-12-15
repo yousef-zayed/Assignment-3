@@ -87,10 +87,12 @@ const AIMaker<char> pyramidAI = [](const std::string& n, char s) -> PlayerPtr<ch
 
 std::unique_ptr<GameSession> createGame(int game, int mode) {
     switch (game) {
-    case 0: // Diamond XO (no AI class exists -> random)
+    case 0: { // Diamond XO (no AI class exists -> random)
+        auto o = charOptions(BoardLayout::Diamond);
+        o.validCell = [](int r, int c) { return diamondXO::is_playable(r, c); };
         return build<char>(std::make_shared<diamondXO>(), mode,
-                           "Player X", 'X', "Player O", 'O', nullptr,
-                           charOptions(BoardLayout::Diamond));
+                           "Player X", 'X', "Player O", 'O', nullptr, o);
+    }
 
     case 1: // Four-in-a-Row (click a column)
         return build<char>(std::make_shared<Four_row_Board>(), mode,
@@ -145,8 +147,10 @@ std::unique_ptr<GameSession> createGame(int game, int mode) {
                            "Player X", 'X', "Player O", 'O', nullptr, charOptions());
     
     case 7: { // Pyramid XO
+        auto o = charOptions(BoardLayout::Pyramid);
+        o.validCell = [](int r, int c) { return abs(c-2)<=r; };
         return build<char>(std::make_shared<PyramidXO>(), mode,
-                           "Player X", 'X', "Player O", 'O', pyramidAI, charOptions(BoardLayout::Pyramid));
+                           "Player X", 'X', "Player O", 'O', pyramidAI, o);
     }
 
     case 8: { // SUS (S and U players, minimax AI, live score)
@@ -174,7 +178,7 @@ std::unique_ptr<GameSession> createGame(int game, int mode) {
             return pick.at(0).toLatin1();
         };
         return build<char>(std::make_shared<WordBoard>(), mode,
-                   "Player 1", 'a', "Player 2", 'b', wordAI, o);
+                           "Player 1", 'a', "Player 2", 'b', wordAI, o);
     }
     case 10: // XO 4x4
         return build<char>(std::make_shared<XO4Board>(), mode,
@@ -182,7 +186,7 @@ std::unique_ptr<GameSession> createGame(int game, int mode) {
 
     case 11: // XO 5x5
         return build<char>(std::make_shared<XO5Board>(), mode,
-                   "Player X", 'X', "Player O", 'O', xo5AI, charOptions());
+                           "Player X", 'X', "Player O", 'O', xo5AI, charOptions());
     }
     return nullptr;
 }

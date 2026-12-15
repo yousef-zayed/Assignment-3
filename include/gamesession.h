@@ -23,6 +23,7 @@ public:
     virtual int cols() const = 0;
     virtual QString cellText(int r, int c) const = 0;
     virtual bool isCellClickable(int r, int c) const = 0;
+    virtual bool isCellValid(int, int) const { return true; }   // false for cells outside the shape
     virtual bool isOver() const = 0;
     virtual bool currentIsHuman() const = 0;
     virtual bool humanMove(int r, int c, QWidget* parent) = 0;
@@ -42,6 +43,7 @@ public:
         // Games where the human also picks a number/letter (Numerical, Word).
         std::function<std::optional<T>(const bgf::Player<T>&, QWidget*)> chooseSymbol;
         std::function<QString()> extraInfo;             // e.g. SUS score
+        std::function<bool(int, int)> validCell;        // cells that belong to the board shape
         QString note;                                   // e.g. "no AI, using random"
     };
 
@@ -61,7 +63,12 @@ public:
         return opts_.cellFmt(v);
     }
 
+    bool isCellValid(int r, int c) const override {
+        return !opts_.validCell || opts_.validCell(r, c);
+    }
+
     bool isCellClickable(int r, int c) const override {
+        if (!isCellValid(r, c)) return false;
         int row = (opts_.layout == BoardLayout::Column) ? 0 : r;   // Four-in-a-row: whole column
         return board_->get_cell(row, c) == opts_.blank;
     }
