@@ -12,13 +12,12 @@ NAME2:         Yousef Mohamed Koraiem Ahmed Zayed
 FILES2:        XO5.h, word_tic_tac_toe.h, XO5.cpp, word_tic_tac_toe.cpp, main.cpp
 
 ID3:           20250851
-NAME3:         Full Name
-FILES3:        Machine.h, Machine.cpp
+NAME3:         Ali Mohamed Ali
+FILES3:        diamondXO.h , diamondXO.cpp , misere.h , misere.cpp , inf-XO.h , inf-XO.cpp
 
 ID4:           20250871
 NAME4:         Adam Elsayed Abdelrahman Osman Badr
 FILES4:        XO4.h, pyramid.h, XO4.cpp, pyramid.cpp
 
-GITHUB:        https://github.com/...
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+GITHUB:        https://github.com/yousef-zayed/Assignment-3
+VIDEO_DEMO:    https://drive.google.com/file/d/1xPQvOaTEWE3Bsmy5_N_4Lrv6cGyYzVR5/view?usp=sharing
